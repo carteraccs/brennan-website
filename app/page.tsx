@@ -1,5 +1,5 @@
-import Waitlist from "@/components/ui/background-shader";
+import PhotoGallery from "@/components/ui/photo-gallery";
 
 export default function Home() {
-  return <Waitlist />;
+  return <PhotoGallery />;
 }
