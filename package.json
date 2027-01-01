@@ -10,7 +10,11 @@
   "dependencies": {
     "next": "^16.0.0",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "@paper-design/shaders-react": "0.0.84",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.0",
+    "lucide-react": "^0.468.0"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
