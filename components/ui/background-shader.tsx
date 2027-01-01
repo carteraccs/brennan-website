@@ -1,3 +1,4 @@
+// Design refinement follows Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
 "use client";
 
 import dynamic from "next/dynamic";
@@ -7,38 +8,37 @@ const MeshGradient = dynamic(
   { ssr: false },
 );
 
-const colors = ["hsl(216, 90%, 27%)", "hsl(243, 68%, 36%)", "hsl(205, 91%, 64%)", "hsl(211, 61%, 57%)"];
+const colors = ["#121e3d", "#243b70", "#406c9e", "#8cb9dc"];
 
 export default function Waitlist() {
   return (
-    <div className="relative isolate min-h-svh overflow-hidden">
-      <div className="shader-fallback fixed inset-0 -z-20" aria-hidden="true">
+    <main className="mx-auto grid min-h-svh max-w-[1600px] grid-rows-[1fr_auto] gap-6 p-6 sm:p-8 lg:grid-cols-[5fr_6fr] lg:grid-rows-[1fr]">
+      <section className="flex min-h-[320px] flex-col justify-between gap-12 py-4 sm:py-8 lg:px-12">
+        <div className="flex items-center gap-3 text-sm text-[#a7b0be]">
+          <span className="size-2 rounded-full bg-[#8cb9dc]" aria-hidden="true" />
+          In development
+        </div>
+        <div className="max-w-lg">
+          <h1 className="text-[clamp(3rem,7vw,6rem)] leading-[1.02] font-medium tracking-[-0.055em] text-[#f4f5f7]">Coming soon</h1>
+          <p className="mt-6 max-w-sm text-base leading-7 text-[#a7b0be]">The site is currently under construction.</p>
+        </div>
+        <footer className="text-sm tabular-nums text-[#939eaf]">2027</footer>
+      </section>
+      <div className="shader-fallback relative min-h-64 overflow-hidden rounded-2xl border border-white/10 lg:min-h-0" aria-hidden="true">
         <div className="animated-shader absolute inset-0">
           <MeshGradient
             style={{ height: "100%", width: "100%" }}
-            distortion={0.8}
+            distortion={0.65}
             swirl={0.1}
             offsetX={0}
             offsetY={0}
             scale={1}
             rotation={0}
-            speed={1}
+            speed={0}
             colors={colors}
           />
         </div>
       </div>
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-black/30" aria-hidden="true" />
-      <main className="flex min-h-svh items-center justify-center px-6 py-20 text-center">
-        <div className="mx-auto w-full max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-[10px] font-medium tracking-[0.18em] text-white/90 backdrop-blur-md">
-            <span className="size-1.5 rounded-full bg-white motion-safe:animate-pulse" aria-hidden="true" />
-            IN DEVELOPMENT
-          </div>
-          <h1 className="mt-6 text-5xl font-semibold tracking-[-0.065em] text-white drop-shadow-lg sm:text-7xl md:text-8xl">Coming soon.</h1>
-          <p className="mt-5 text-sm leading-relaxed text-white/80 sm:text-base">Something new is in the works.<br />Stay tuned.</p>
-        </div>
-      </main>
-      <footer className="absolute inset-x-0 bottom-6 text-center text-[10px] tracking-[0.22em] text-white/70">2027 · STAY CURIOUS</footer>
-    </div>
+    </main>
   );
 }
